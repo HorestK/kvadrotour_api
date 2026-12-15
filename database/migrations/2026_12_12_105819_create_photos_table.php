@@ -13,6 +13,7 @@ return new class extends Migration
             $table->string('photoable_type');
             $table->bigInteger('photoable_id');
             $table->string('path');
+            $table->boolean('is_main')->default(false);
         });
     }
 

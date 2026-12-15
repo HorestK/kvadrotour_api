@@ -20,13 +20,13 @@ class VehicleFactory extends Factory
     {
         return [
             'category_id' => VehicleCategory::factory(),
-            'model' => $this->faker->sentence(),
+            'name' => $this->faker->word(),
             'brand' => $this->faker->word(),
             'description' => $this->faker->paragraph(),
             'price_per_hour' => $this->faker->randomFloat(2, 4000, 10000),
             'deposit' => $this->faker->randomFloat(2, 1000, 3000),
             'number_of_seats' => $this->faker->numberBetween(1, 2),
-            'age_limit' => $this->faker->randomElement([8, 18]),
+            'age_limit' => $this->faker->randomElement([6, 16, 18]),
         ];
     }
 }

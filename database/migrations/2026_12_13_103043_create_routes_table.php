@@ -16,11 +16,11 @@ return new class extends Migration
             $table->string('name');
             $table->text('description');
             $table->string('difficulty');
-            $table->decimal('duration_an_hour', 3, 1);
-            $table->decimal('duration_an_hour', 3, 1);
-            $table->decimal('price');
+            $table->decimal('distance', 3, 1);
+            $table->decimal('duration', 3, 1);
+            $table->decimal('price_per_hour');
             $table->unsignedTinyInteger('age_limit');
-            $table->boolean('is_active');
+            $table->boolean('is_active')->default(true);
         });
     }
 

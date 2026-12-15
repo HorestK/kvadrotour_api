@@ -13,7 +13,7 @@ return new class extends Migration
             $table->unsignedBigInteger('category_id');
             $table->foreign('category_id', 'category_vehicle_id_fk')
                 ->references('id')->on('vehicle_categories');
-            $table->string('model');
+            $table->string('name');
             $table->string('brand')->nullable();
             $table->text('description')->nullable();
             $table->decimal('price_per_hour');
@@ -21,7 +21,6 @@ return new class extends Migration
             $table->tinyInteger('number_of_seats');
             $table->integer('age_limit');
             $table->boolean('is_active')->default(true);
-            $table->timestamps();
         });
     }
 

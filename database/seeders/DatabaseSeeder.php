@@ -3,6 +3,8 @@
 namespace Database\Seeders;
 
 use App\Models\Photo;
+use App\Models\Route;
+use App\Models\RouteAttribute;
 use App\Models\User;
 use App\Models\Vehicle;
 use App\Models\VehicleAttribute;
@@ -21,8 +23,15 @@ class DatabaseSeeder extends Seeder
         ]);
 
         Vehicle::factory()->count(10)
-            ->has(VehicleAttribute::factory()->count(4), 'attributes')
-            ->has(Photo::factory()->count(3), 'photos')
+            ->has(VehicleAttribute::factory()->count(3), 'attributes')
+            ->has(Photo::factory(['is_main' => true]), 'photos')
+            ->has(Photo::factory()->count(2), 'photos')
+            ->create();
+
+        Route::factory()->count(10)
+            ->has(RouteAttribute::factory()->count(4), 'attributes')
+            ->has(Photo::factory(['is_main' => true]), 'photos')
+            ->has(Photo::factory()->count(2), 'photos')
             ->create();
     }
 }
