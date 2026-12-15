@@ -25,8 +25,8 @@ class RouteResource extends JsonResource
             'difficulty' => $this->difficulty,
             'distance' => $this->distance,
             'duration' => $this->duration,
-            'number_of_seats' => $this->number_of_seats,
-            'age_limit' => $this->age_limit,
+            'pricePerHour' => $this->price_per_hour,
+            'ageLimit' => $this->age_limit,
         ];
     }
 }

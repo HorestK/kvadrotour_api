@@ -22,10 +22,10 @@ class VehicleResource extends JsonResource
             'photos' => PhotoResource::collection($this->photos),
             'category' => VehicleCategoryResource::make($this->category),
             'attributes' => VehicleAttributeResource::collection($this->attributes),
-            'price_per_hour' => $this->price_per_hour,
+            'pricePerHour' => $this->price_per_hour,
             'deposit' => $this->deposit,
-            'number_of_seats' => $this->number_of_seats,
-            'age_limit' => $this->age_limit,
+            'numberOfSeats' => $this->number_of_seats,
+            'ageLimit' => $this->age_limit,
         ];
     }
 }

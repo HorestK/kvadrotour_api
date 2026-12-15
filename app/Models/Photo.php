@@ -16,4 +16,11 @@ class Photo extends Model
     {
         return $this->morphTo();
     }
+
+    protected function casts(): array
+    {
+        return [
+            'is_main' => 'boolean',
+        ];
+    }
 }
