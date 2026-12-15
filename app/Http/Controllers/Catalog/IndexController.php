@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Catalog;
 
 use App\Http\Requests\CatalogRequest;
-use App\Http\Resources\CatalogResource;
+use App\Http\Resources\Catalog\CatalogResource;
 
 class IndexController extends BaseController
 {

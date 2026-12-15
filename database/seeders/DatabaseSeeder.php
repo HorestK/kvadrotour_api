@@ -25,11 +25,11 @@ class DatabaseSeeder extends Seeder
         ]);
 
         VehicleCategory::factory()->forEachSequence(
-            ['name' => 'Одноместный'],
-            ['name' => 'Двухместный'],
-            ['name' => 'Детский'],
-            ['name' => 'Спортивный'],
-            ['name' => 'Утилитарный'],
+            ['name' => 'Одноместный', 'url' => 'one_seat'],
+            ['name' => 'Двухместный', 'url' => 'two_seat'],
+            ['name' => 'Детский', 'url' => 'for_kids'],
+            ['name' => 'Спортивный', 'url' => 'sport'],
+            ['name' => 'Утилитарный', 'url' => 'utility'],
         )->has(Vehicle::factory()->count(2)
                 ->has(VehicleAttribute::factory()->count(3), 'attributes')
                 ->has(Photo::factory(['is_main' => true]), 'photos')
@@ -38,7 +38,7 @@ class DatabaseSeeder extends Seeder
             )->create();
 
         RouteCategory::factory()->forEachSequence(
-            ['name' => 'Готовый тур'],
+            ['name' => 'Готовый тур', 'url' => 'prepared_tour'],
         )->has(Route::factory()->count(2)
             ->has(RouteAttribute::factory()->count(4), 'attributes')
             ->has(Photo::factory(['is_main' => true]), 'photos')

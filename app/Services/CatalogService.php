@@ -5,7 +5,9 @@ namespace App\Services;
 use App\Http\Filters\RouteFilter;
 use App\Http\Filters\VehicleFilter;
 use App\Models\Route;
+use App\Models\RouteCategory;
 use App\Models\Vehicle;
+use App\Models\VehicleCategory;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 class CatalogService
@@ -43,5 +45,15 @@ class CatalogService
         $currentItems = $merged->slice( ($page - 1) * $perPage, $perPage)->values();
 
         return new LengthAwarePaginator($currentItems, $merged->count(), $perPage, $page);
+    }
+
+    public function getCategories()
+    {
+        $vehicleCategories = VehicleCategory::all();
+        $routeCategories = RouteCategory::all();
+
+        $merged = $vehicleCategories->concat($routeCategories)->values();
+
+        return $merged;
     }
 }
