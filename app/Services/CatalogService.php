@@ -14,7 +14,7 @@ class CatalogService
 {
     public function getProducts(array $data): LengthAwarePaginator
     {
-        $sortPrice = $data['sort_price'] ?? null;
+        $sortName = $data['sort_by'] ?? null;
         $objectName = $data['object_name'] ?? null;
 
         if ($objectName === 'vehicle' || $objectName === null) {
@@ -34,9 +34,11 @@ class CatalogService
         $merged = $objectName === null ? $vehicles->concat($routes)->values()
             : ($objectName === 'vehicle' ? $vehicles : $routes);
 
-        if (isset($sortPrice)) {
-            if ($sortPrice === 'highToLow') $merged = $merged->sortByDesc('price_per_hour');
-            if ($sortPrice === 'lowToHigh') $merged = $merged->sortBy('price_per_hour');
+        if (isset($sortName)) {
+            if ($sortName === 'high_to_low') $merged = $merged->sortByDesc('price_per_hour');
+            if ($sortName === 'low_to_high') $merged = $merged->sortBy('price_per_hour');
+            if ($sortName === 'name_a_to_z') $merged = $merged->sortBy('name');
+            if ($sortName === 'name_z_to_a') $merged = $merged->sortByDesc('name');
         }
 
         $perPage = 6;
