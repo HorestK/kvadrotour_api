@@ -33,7 +33,7 @@ class RouteFilter extends AbstractFilter
 
     public function difficulty(Builder $builder, $value): void
     {
-        $builder->where(self::DIFFICULTY, 'like', '%' . $value . '%');
+        $builder->whereRelation(self::DIFFICULTY, 'url', $value);
     }
 
     public function ageLimit(Builder $builder, $value): void

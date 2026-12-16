@@ -4,6 +4,8 @@ namespace App\Services;
 
 use App\Http\Filters\RouteFilter;
 use App\Http\Filters\VehicleFilter;
+use App\Models\Brand;
+use App\Models\Difficulty;
 use App\Models\Route;
 use App\Models\RouteCategory;
 use App\Models\Vehicle;
@@ -55,7 +57,16 @@ class CatalogService
         $routeCategories = RouteCategory::all();
 
         $merged = $vehicleCategories->concat($routeCategories)->values();
-
         return $merged;
+    }
+
+    public function getBrands()
+    {
+        return Brand::all();
+    }
+
+    public function getDifficulties()
+    {
+        return Difficulty::all();
     }
 }

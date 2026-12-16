@@ -30,8 +30,9 @@ class VehicleFilter extends AbstractFilter
 
     public function brand(Builder $builder, $value): void
     {
-        $builder->where(self::BRAND, 'like', '%' . $value . '%');
+        $builder->whereRelation(self::BRAND, 'url', $value);
     }
+
     public function category(Builder $builder, $value): void
     {
         $builder->whereRelation(self::CATEGORY, 'url', $value);

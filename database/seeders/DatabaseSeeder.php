@@ -48,9 +48,9 @@ class DatabaseSeeder extends Seeder
             )->create();
 
         $difficulties = Difficulty::factory()->forEachSequence(
-            ['name' => 'Легкий', 'url' => 'easy'],
-            ['name' => 'Средний', 'url' => 'medium'],
-            ['name' => 'Сложный', 'url' => 'hard'],
+            ['name' => 'Легкая', 'url' => 'easy'],
+            ['name' => 'Средняя', 'url' => 'medium'],
+            ['name' => 'Сложная', 'url' => 'hard'],
         )->create();
 
         RouteCategory::factory()->forEachSequence(
