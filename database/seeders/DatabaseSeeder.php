@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Brand;
 use App\Models\Photo;
 use App\Models\Route;
 use App\Models\RouteAttribute;
@@ -24,13 +25,21 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
 
+        $brands = Brand::factory()->forEachSequence(
+            ['name' => 'Yamaha', 'url' => 'yamaha'],
+            ['name' => 'CFMOTO', 'url' => 'CFMOTO'],
+            ['name' => 'Honda', 'url' => 'honda'],
+            ['name' => 'Kawasaki', 'url' => 'kawasaki'],
+        )->create();
+
         VehicleCategory::factory()->forEachSequence(
             ['name' => 'Одноместный', 'url' => 'one_seat'],
             ['name' => 'Двухместный', 'url' => 'two_seat'],
             ['name' => 'Детский', 'url' => 'for_kids'],
             ['name' => 'Спортивный', 'url' => 'sport'],
             ['name' => 'Утилитарный', 'url' => 'utility'],
-        )->has(Vehicle::factory()->count(2)
+        )->has(Vehicle::factory()->count(4)
+                ->recycle($brands)
                 ->has(VehicleAttribute::factory()->count(3), 'attributes')
                 ->has(Photo::factory(['is_main' => true]), 'photos')
                 ->has(Photo::factory()->count(2), 'photos'),
@@ -39,7 +48,7 @@ class DatabaseSeeder extends Seeder
 
         RouteCategory::factory()->forEachSequence(
             ['name' => 'Готовый тур', 'url' => 'prepared_tour'],
-        )->has(Route::factory()->count(2)
+        )->has(Route::factory()->count(4)
             ->has(RouteAttribute::factory()->count(4), 'attributes')
             ->has(Photo::factory(['is_main' => true]), 'photos')
             ->has(Photo::factory()->count(2), 'photos'),

@@ -21,6 +21,11 @@ class Vehicle extends Model
         return $this->belongsTo(VehicleCategory::class, 'category_id', 'id');
     }
 
+    public function brand(): BelongsTo
+    {
+        return $this->belongsTo(Brand::class);
+    }
+
     public function attributes(): HasMany
     {
         return $this->hasMany(VehicleAttribute::class, 'vehicle_id', 'id');

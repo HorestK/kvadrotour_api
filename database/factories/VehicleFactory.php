@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Brand;
 use App\Models\Vehicle;
 use App\Models\VehicleCategory;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -21,7 +22,7 @@ class VehicleFactory extends Factory
         return [
             'category_id' => VehicleCategory::factory(),
             'name' => $this->faker->word(),
-            'brand' => $this->faker->word(),
+            'brand_id' => Brand::factory(),
             'description' => $this->faker->paragraph(),
             'price_per_hour' => $this->faker->randomFloat(2, 4000, 10000),
             'deposit' => $this->faker->randomFloat(2, 1000, 3000),

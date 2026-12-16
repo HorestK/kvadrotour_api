@@ -13,8 +13,10 @@ return new class extends Migration
             $table->unsignedBigInteger('category_id');
             $table->foreign('category_id', 'category_vehicle_id_fk')
                 ->references('id')->on('vehicle_categories');
+            $table->unsignedBigInteger('brand_id');
+            $table->foreign('brand_id', 'brand_vehicle_id_fk')
+                ->references('id')->on('brands');
             $table->string('name');
-            $table->string('brand')->nullable();
             $table->text('description')->nullable();
             $table->decimal('price_per_hour');
             $table->decimal('deposit');
