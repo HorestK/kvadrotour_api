@@ -8,7 +8,7 @@ class VehicleFilter extends AbstractFilter
 {
     public const NAME = 'name';
     public const BRAND = 'brand';
-    public const CATEGORY_ID = 'category_id';
+    public const CATEGORY = 'category';
     public const NUMBER_OF_SEATS = 'number_of_seats';
     public const AGE_LIMIT = 'age_limit';
 
@@ -17,7 +17,7 @@ class VehicleFilter extends AbstractFilter
         return [
             self::NAME => [$this, 'name'],
             self::BRAND => [$this, 'brand'],
-            self::CATEGORY_ID => [$this, 'categoryId'],
+            self::CATEGORY => [$this, 'category'],
             self::NUMBER_OF_SEATS => [$this, 'numberOfSeats'],
             self::AGE_LIMIT => [$this, 'ageLimit'],
         ];
@@ -32,9 +32,9 @@ class VehicleFilter extends AbstractFilter
     {
         $builder->where(self::BRAND, 'like', '%' . $value . '%');
     }
-    public function categoryId(Builder $builder, $value): void
+    public function category(Builder $builder, $value): void
     {
-        $builder->where(self::CATEGORY_ID, $value);
+        $builder->whereRelation(self::CATEGORY, 'url', $value);
     }
 
     public function numberOfSeats(Builder $builder, $value): void

@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 class RouteFilter extends AbstractFilter
 {
     private const NAME = 'name';
-    private const CATEGORY_ID = 'category_id';
+    private const CATEGORY = 'category';
     private const DIFFICULTY = 'difficulty';
     private const AGE_LIMIT = 'age_limit';
 
@@ -15,7 +15,7 @@ class RouteFilter extends AbstractFilter
     {
         return [
             self::NAME => [$this, 'name'],
-            self::CATEGORY_ID => [$this, 'categoryId'],
+            self::CATEGORY => [$this, 'category'],
             self::DIFFICULTY => [$this, 'difficulty'],
             self::AGE_LIMIT => [$this, 'ageLimit'],
         ];
@@ -26,9 +26,9 @@ class RouteFilter extends AbstractFilter
         $builder->where(self::NAME, 'like', '%' . $value . '%');
     }
 
-    public function categoryId(Builder $builder, $value): void
+    public function category(Builder $builder, $value): void
     {
-        $builder->where(self::CATEGORY_ID, $value);
+        $builder->whereRelation(self::CATEGORY, 'url', $value);
     }
 
     public function difficulty(Builder $builder, $value): void

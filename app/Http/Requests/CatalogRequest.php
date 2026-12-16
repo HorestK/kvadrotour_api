@@ -25,7 +25,7 @@ class CatalogRequest extends FormRequest
         return [
             'object_name' => '',
             'name' => '',
-            'category_id' => '',
+            'category' => '',
             'sort_price' => '',
             'age_limit' => '',
             'brand' => '',
