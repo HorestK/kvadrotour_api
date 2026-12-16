@@ -1,9 +1,10 @@
 <?php
 
 use App\Http\Controllers\Catalog\IndexBrandController;
-use App\Http\Controllers\Catalog\IndexCategoryController;
 use App\Http\Controllers\Catalog\IndexController;
 use App\Http\Controllers\Catalog\IndexDifficultyController;
+use App\Http\Controllers\Catalog\IndexRouteCategoriesController;
+use App\Http\Controllers\Catalog\IndexVehicleCategoriesController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -12,6 +13,9 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::get('/catalog', IndexController::class)->name('catalog.index');
-Route::get('/categories', IndexCategoryController::class)->name('categories.index');
+Route::get('/categories/vehicle', IndexVehicleCategoriesController::class)
+    ->name('vehicle_categories.index');
+Route::get('/categories/route', IndexRouteCategoriesController::class)
+    ->name('route_categories.index');
 Route::get('/brands', IndexBrandController::class)->name('brands.index');
 Route::get('/difficulties', IndexDifficultyController::class)->name('difficulties.index');

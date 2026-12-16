@@ -51,13 +51,14 @@ class CatalogService
         return new LengthAwarePaginator($currentItems, $merged->count(), $perPage, $page);
     }
 
-    public function getCategories()
+    public function getVehicleCategories()
     {
-        $vehicleCategories = VehicleCategory::all();
-        $routeCategories = RouteCategory::all();
+        return VehicleCategory::all();
+    }
 
-        $merged = $vehicleCategories->concat($routeCategories)->values();
-        return $merged;
+    public function getRouteCategories()
+    {
+        return RouteCategory::all();
     }
 
     public function getBrands()
