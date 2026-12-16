@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Difficulty;
 use App\Models\Route;
 use App\Models\RouteCategory;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -22,7 +23,7 @@ class RouteFactory extends Factory
             'category_id' => RouteCategory::factory(),
             'name' => $this->faker->word(),
             'description' => $this->faker->paragraph(),
-            'difficulty' => $this->faker->randomElement(['Easy', 'Medium', 'Hard']),
+            'difficulty_id' => Difficulty::factory(),
             'distance' => $this->faker->randomFloat(1, 10, 10),
             'duration' => $this->faker->numberBetween(1, 8),
             'price_per_hour' => $this->faker->randomFloat(2, 1000, 10000),

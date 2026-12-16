@@ -13,9 +13,11 @@ return new class extends Migration
             $table->unsignedBigInteger('category_id');
             $table->foreign('category_id')
                 ->references('id')->on('route_categories');
+            $table->unsignedBigInteger('difficulty_id');
+            $table->foreign('difficulty_id')
+                ->references('id')->on('difficulties');
             $table->string('name');
             $table->text('description');
-            $table->string('difficulty');
             $table->decimal('distance', 3, 1);
             $table->decimal('duration', 3, 1);
             $table->decimal('price_per_hour');

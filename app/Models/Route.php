@@ -21,6 +21,11 @@ class Route extends Model
         return $this->belongsTo(RouteCategory::class, 'category_id', 'id');
     }
 
+    public function difficulty(): belongsTo
+    {
+        return $this->belongsTo(Difficulty::class);
+    }
+
     public function attributes(): hasMany
     {
         return $this->hasMany(RouteAttribute::class, 'route_id', 'id');

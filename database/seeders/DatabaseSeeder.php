@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Brand;
+use App\Models\Difficulty;
 use App\Models\Photo;
 use App\Models\Route;
 use App\Models\RouteAttribute;
@@ -46,9 +47,16 @@ class DatabaseSeeder extends Seeder
             'vehicles'
             )->create();
 
+        $difficulties = Difficulty::factory()->forEachSequence(
+            ['name' => 'Легкий', 'url' => 'easy'],
+            ['name' => 'Средний', 'url' => 'medium'],
+            ['name' => 'Сложный', 'url' => 'hard'],
+        )->create();
+
         RouteCategory::factory()->forEachSequence(
             ['name' => 'Готовый тур', 'url' => 'prepared_tour'],
         )->has(Route::factory()->count(4)
+            ->recycle($difficulties)
             ->has(RouteAttribute::factory()->count(4), 'attributes')
             ->has(Photo::factory(['is_main' => true]), 'photos')
             ->has(Photo::factory()->count(2), 'photos'),
