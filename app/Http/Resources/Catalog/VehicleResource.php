@@ -17,7 +17,7 @@ class VehicleResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
-            'brand' => $this->brand,
+            'brand' => BrandResource::make($this->brand),
             'description' => $this->description,
             'photos' => PhotoResource::collection($this->photos),
             'category' => VehicleCategoryResource::make($this->category),
