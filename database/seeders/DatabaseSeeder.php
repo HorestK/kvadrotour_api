@@ -43,7 +43,7 @@ class DatabaseSeeder extends Seeder
                 ->recycle($brands)
                 ->has(VehicleAttribute::factory()->count(3), 'attributes')
                 ->has(Photo::factory(['is_main' => true]), 'photos')
-                ->has(Photo::factory()->count(2), 'photos'),
+                ->has(Photo::factory()->count(4), 'photos'),
             'vehicles'
             )->create();
 

@@ -24,7 +24,7 @@ class VehicleResource extends JsonResource
             'attributes' => VehicleAttributeResource::collection($this->attributes),
             'pricePerHour' => $this->price_per_hour,
             'deposit' => $this->deposit,
-            'numberOfSeats' => $this->number_of_seats,
+            'numOfSeats' => $this->number_of_seats,
             'ageLimit' => $this->age_limit,
         ];
     }
